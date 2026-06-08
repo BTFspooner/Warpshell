@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "shell": "WarpShell V2 Alpha",
+    "start_time": "2026-06-01T00:10:00+00:00",
+    "platform": "nt",
+    "parent_session": "%WARPSHELL_HOME%\\sessions\\sample-papyrus-project_branch_tick2_warning_review.warp.json",
+    "branch_tick": 3,
+    "branch_name": "broken_script_test",
+    "branched_at": "2026-06-01T00:10:00+00:00",
+    "sample": true,
+    "description": "Nested branch that intentionally fails the fake compiler."
+  },
+  "ticks": [
+    {
+      "tick": 1,
+      "timestamp": "2026-06-01T00:00:01+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "cd \"%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\"",
+      "stdout": "[warp-gui] Changed directory:\n  from: %WARPSHELL_PACKAGE%\n    to: %WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.001
+    },
+    {
+      "tick": 2,
+      "timestamp": "2026-06-01T00:00:02+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "dir scripts\\Source",
+      "stdout": "Directory of %WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\\scripts\\Source\n\nWSA_BrokenExample.psc\nWSA_QuestController.psc\nWSA_Utility.psc\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.02
+    },
+    {
+      "tick": 3,
+      "timestamp": "2026-06-01T00:00:03+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "python \"%WARPSHELL_PACKAGE%tools\\fake_papyrus_compiler.py\" scripts\\Source\\WSA_Utility.psc -i scripts\\Source -o build\\Scripts --strict",
+      "stdout": "Fake Papyrus Compiler 2.0-alpha\nImport path: scripts\\Source\nStrict mode: enabled\nscripts\\Source\\WSA_Utility.psc(10,1): warning: This sample warning is intentional. It lets you test compiler warnings.\nCompiled WSA_Utility.psc -> build\\Scripts\\WSA_Utility.pex\nSummary: compiled=1 warnings=1 errors=0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.12
+    },
+    {
+      "tick": 4,
+      "timestamp": "2026-06-01T00:00:04+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "python \"%WARPSHELL_PACKAGE%tools\\fake_papyrus_compiler.py\" scripts\\Source\\WSA_BrokenExample.psc -i scripts\\Source -o build\\Scripts --strict",
+      "stdout": "Fake Papyrus Compiler 2.0-alpha\nImport path: scripts\\Source\nStrict mode: enabled\nSummary: compiled=0 warnings=0 errors=1\n",
+      "stderr": "scripts\\Source\\WSA_BrokenExample.psc(4,1): error: Intentional fake compiler error for branch and halt-on-error testing.\n",
+      "exit_code": 1,
+      "duration_sec": 0.13
+    }
+  ]
+}

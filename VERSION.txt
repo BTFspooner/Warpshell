@@ -1,0 +1,17 @@
+WarpShell V2 Alpha
+Release target: Nexus preview build
+Date: 2026-06-01
+
+This is an alpha build intended for testing visual Papyrus workflow recording,
+timeline ticks, recipe runs, branches, and profiles.
+
+Current V2 Alpha feature set:
+- GUI-first workflow through Launch WarpShell V2 Alpha.bat
+- package-local sample workspace
+- live shell recording with red activity indicator
+- saved log replay with green activity indicator
+- branch history with nested branches and delete
+- timeline rewind, replay, branch, rerun, run-to-tick, and delete
+- live-shell branch/overwrite prompt when running from an earlier tick
+- recipe editor and saved profiles
+- fake Papyrus compiler and fake Skyrim mod for safe testing

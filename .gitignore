@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.pyd
+desktop.ini
+
+examples/FakeSkyrimMod/build/
+sample_warp_home/.vs/

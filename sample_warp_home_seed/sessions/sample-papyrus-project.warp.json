@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "shell": "WarpShell V2 Alpha",
+    "start_time": "2026-06-01T00:00:00+00:00",
+    "platform": "nt",
+    "sample": true,
+    "description": "Base sample workflow for the fake Papyrus project."
+  },
+  "ticks": [
+    {
+      "tick": 1,
+      "timestamp": "2026-06-01T00:00:01+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "cd \"%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\"",
+      "stdout": "[warp-gui] Changed directory:\n  from: %WARPSHELL_PACKAGE%\n    to: %WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.001
+    },
+    {
+      "tick": 2,
+      "timestamp": "2026-06-01T00:00:02+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "dir scripts\\Source",
+      "stdout": "Directory of %WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\\scripts\\Source\n\nWSA_BrokenExample.psc\nWSA_QuestController.psc\nWSA_Utility.psc\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.02
+    },
+    {
+      "tick": 3,
+      "timestamp": "2026-06-01T00:00:03+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "python \"%WARPSHELL_PACKAGE%tools\\fake_papyrus_compiler.py\" scripts\\Source\\WSA_QuestController.psc scripts\\Source\\WSA_Utility.psc -i scripts\\Source -o build\\Scripts --clean --strict",
+      "stdout": "Fake Papyrus Compiler 2.0-alpha\nImport path: scripts\\Source\nStrict mode: enabled\nCompiled WSA_QuestController.psc -> build\\Scripts\\WSA_QuestController.pex\nscripts\\Source\\WSA_Utility.psc(10,1): warning: This sample warning is intentional. It lets you test compiler warnings.\nCompiled WSA_Utility.psc -> build\\Scripts\\WSA_Utility.pex\nSummary: compiled=2 warnings=1 errors=0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.31
+    },
+    {
+      "tick": 4,
+      "timestamp": "2026-06-01T00:00:04+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "env": {
+        "COMSPEC": "cmd.exe",
+        "PWD": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod"
+      },
+      "command": "dir build\\Scripts",
+      "stdout": "Directory of %WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\\build\\Scripts\n\nWSA_QuestController.pex\nWSA_Utility.pex\n",
+      "stderr": "",
+      "exit_code": 0,
+      "duration_sec": 0.02
+    }
+  ]
+}

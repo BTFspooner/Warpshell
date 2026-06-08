@@ -1,0 +1,10 @@
+WarpShell V2 Alpha
+
+Copyright (c) 2026 Grant.
+
+This alpha package is provided for personal Skyrim modding workflow testing.
+Redistribution, resale, or repackaging outside the author's chosen release pages
+requires permission from the author.
+
+The included FakeSkyrimMod files and fake Papyrus compiler are demo assets only.
+They may be used, modified, or discarded while testing WarpShell.

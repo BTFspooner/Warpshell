@@ -1,0 +1,41 @@
+{
+  "profiles": {
+    "01_fake_compile_clean": {
+      "created": "2026-06-01T00:00:00+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "source": "V2 alpha sample",
+      "commands": [
+        "cd \"%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\"",
+        "python \"%WARPSHELL_PACKAGE%tools\\fake_papyrus_compiler.py\" scripts\\Source\\WSA_QuestController.psc scripts\\Source\\WSA_Utility.psc -i scripts\\Source -o build\\Scripts --clean --strict"
+      ]
+    },
+    "02_fake_compile_with_error": {
+      "created": "2026-06-01T00:00:00+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "source": "V2 alpha sample",
+      "commands": [
+        "cd \"%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\"",
+        "python \"%WARPSHELL_PACKAGE%tools\\fake_papyrus_compiler.py\" scripts\\Source\\WSA_BrokenExample.psc -i scripts\\Source -o build\\Scripts --strict"
+      ]
+    },
+    "03_clean_then_compile_all": {
+      "created": "2026-06-01T00:00:00+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "source": "V2 alpha sample",
+      "commands": [
+        "cd \"%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\"",
+        "if exist build\\Scripts rmdir /s /q build\\Scripts",
+        "python \"%WARPSHELL_PACKAGE%tools\\fake_papyrus_compiler.py\" scripts\\Source --recursive -i scripts\\Source -o build\\Scripts --strict"
+      ]
+    },
+    "04_show_fake_build_outputs": {
+      "created": "2026-06-01T00:00:00+00:00",
+      "cwd": "%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod",
+      "source": "V2 alpha sample",
+      "commands": [
+        "cd \"%WARPSHELL_PACKAGE%examples\\FakeSkyrimMod\"",
+        "dir build\\Scripts"
+      ]
+    }
+  }
+}
